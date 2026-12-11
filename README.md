@@ -52,25 +52,15 @@
 
 <h2 id="02-console-hud-preview" style="font-family: 'Bookman Old Style', 'URW Bookman', 'Georgia', serif; color: #00ff99;">🖥️ 02. Console HUD Preview</h2>
 
-```text
-╔════════════════════════════════════════════════════════════════════════╦═══════════════════════════════════════╗
-║ MATRIX NAVIGATOR - LIVE ROUTE                                          ║ LIVE 20:31 | Peak Rush Hour           ║
-╟────────────────────────────────────────────────────────────────────────╫───────────────────────────────────────╢
-║        O FRI                                    O Max Hospital         ║ FASTEST: 23 min (8.0 km)              ║
-║                 ...                   ....O Rajpur Road                ║ ETA 20:54  (+5 min traffic)           ║
-║              O Ballupur Chk   ......             O Pacific Mall        ║ Rerouted: Saves ~1 min vs jam         ║
-║                  █████████████  O Clock Tower                          ║                                       ║
-║                  █         ...  ...                                    ║ Turn-by-Turn Navigation:              ║
-║                  █        O Coronation H    O Railway Stn              ║ [CLR] Chakrata Rd      9m             ║
-║                  █      ..                                             ║ [CLR] GMS / Bypass    14m             ║
-║                  █  O Doon Uni                                         ║                                       ║
-║                  D ISBT                                                ║                                       ║
-║ S:Start D:Dest | Clear Mod Jam | █ Fastest Route                       ║ Press Enter for menu...               ║
-╚════════════════════════════════════════════════════════════════════════╩═══════════════════════════════════════╝
-```
-
 <div align="center">
-<sub style="font-family: 'Bookman Old Style', 'URW Bookman', serif;"><b>◈ Figure 1.0:</b> Split-pane CP437 Win32 console layout (<code>70x24</code> live color-coded map + <code>39</code>-column ETA &amp; turn-by-turn navigation panel).</sub>
+
+<kbd>
+  <img src="Matrix_Navigator_Preview.png" alt="Matrix Navigator Live Colored Console HUD" width="95%" style="border-radius: 8px; border: 2px solid #00ff99; box-shadow: 0 0 30px rgba(0, 255, 153, 0.25);" />
+</kbd>
+
+<br/>
+<sub style="font-family: 'Bookman Old Style', 'URW Bookman', serif;"><b>◈ Figure 1.0:</b> Actual live colored Win32 Console HUD (<code>114x27</code> CP437 map, traffic-colored roads, animated <code>█</code> route, live ETA &amp; turn-by-turn navigation).</sub>
+
 </div>
 
 ---
