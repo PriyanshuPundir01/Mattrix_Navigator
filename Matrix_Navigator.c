@@ -150,6 +150,7 @@ void animateRoute(Graph* g, int path[], int len) {
 }
 
 void addRoad(Graph* g, int u, int v, double km, double min, const char* road) {
+    if (!g || u < 0 || u >= g->n || v < 0 || v >= g->n) return;
     int pair[2][2] = {{u, v}, {v, u}};
     for (int k = 0; k < 2; k++) {
         Edge* e = (Edge*)malloc(sizeof(Edge));
@@ -162,6 +163,7 @@ void addRoad(Graph* g, int u, int v, double km, double min, const char* road) {
 }
 
 Edge* findEdge(Graph* g, int u, int v) {
+    if (!g || u < 0 || u >= g->n) return NULL;
     for (Edge* e = g->nodes[u].head; e; e = e->next)
         if (e->to == v) return e;
     return NULL;
@@ -173,7 +175,7 @@ const char* applyTraffic(Graph* g, int mode) {
     int hr = lt ? lt->tm_hour : 12;
     int min = lt ? lt->tm_min : 0;
     double rush = 1.0;
-    const char* status = "Night Clear";
+    const char* status;
     if (mode == 1) { rush = 1.0; status = "Manual: Low"; }
     else if (mode == 2) { rush = 1.5; status = "Manual: Med"; }
     else if (mode == 3) { rush = 2.3; status = "Manual: High"; }
@@ -275,8 +277,9 @@ void dijkstra(Graph* g, int start, int end, bool use_traffic, bool animate,
 }
 
 int buildPath(int start, int end, int parent[], int path[]) {
+    if (start < 0 || start >= N_LOC || end < 0 || end >= N_LOC) return 0;
     int rev[N_LOC], n = 0;
-    for (int cur = end; cur != -1; cur = parent[cur]) {
+    for (int cur = end; cur != -1 && n < N_LOC; cur = parent[cur]) {
         rev[n++] = cur;
         if (cur == start) break;
     }
@@ -302,7 +305,8 @@ void prims(Graph* g, double keys[], int parent[]) {
     }
 }
 
-void floydWarshall(Graph* g, double dist[][N_LOC], int next[][N_LOC]) {
+void floydWarshall(Graph* g, int next[][N_LOC]) {
+    double dist[N_LOC][N_LOC];
     for (int i = 0; i < g->n; i++)
         for (int j = 0; j < g->n; j++) {
             dist[i][j] = (i == j) ? 0.0 : INF;
@@ -470,9 +474,8 @@ void runFWSession(Graph* g) {
     int mode = askTrafficMode(4);
     status = applyTraffic(g, mode);
 
-    double dist[N_LOC][N_LOC];
     int next[N_LOC][N_LOC];
-    floydWarshall(g, dist, next);
+    floydWarshall(g, next);
 
     while (1) {
         cls();
@@ -493,7 +496,11 @@ void runFWSession(Graph* g) {
         if (next[s][d] != -1) {
             int cur = s;
             path[len++] = cur;
-            while (cur != d && len < N_LOC) { cur = next[cur][d]; path[len++] = cur; }
+            while (cur != d && len < N_LOC) {
+                cur = next[cur][d];
+                if (cur < 0 || cur >= N_LOC) { len = 0; break; }
+                path[len++] = cur;
+            }
         }
         drawMap(g, s, d);
         animateRoute(g, path, len);
@@ -506,6 +513,7 @@ void runFWSession(Graph* g) {
 
 int main() {
     hCon = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hCon == INVALID_HANDLE_VALUE || !hCon) return 1;
     SetConsoleOutputCP(437);
     showCursor(false);
     Graph* map = buildDehradunMap();
